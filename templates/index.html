@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoanSense AI — Loan Eligibility Detector</title>
+  <meta name="description" content="AI-powered loan eligibility prediction using XGBoost machine learning. Get instant approval predictions with confidence scores and risk analysis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- Background animated orbs -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <!-- ── HEADER ── -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+        </div>
+        <span class="logo-text">LoanSense <span class="logo-ai">AI</span></span>
+      </div>
+      <div class="header-badge">
+        <span class="pulse-dot"></span>
+        XGBoost Powered
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- ── HERO ── -->
+    <section class="hero">
+      <div class="hero-tag">Machine Learning · Real-time Prediction</div>
+      <h1 class="hero-title">
+        Loan Eligibility<br />
+        <span class="gradient-text">Detection System</span>
+      </h1>
+      <p class="hero-sub">Enter your financial profile and get an instant AI-powered loan eligibility assessment with confidence score and detailed risk analysis.</p>
+    </section>
+
+    <!-- ── FORM + RESULT GRID ── -->
+    <div class="content-grid">
+
+      <!-- ── FORM PANEL ── -->
+      <div class="form-panel glass-card">
+        <div class="panel-header">
+          <div class="panel-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            Applicant Details
+          </div>
+          <span class="step-badge">Step 1 of 1</span>
+        </div>
+
+        <form id="loanForm" novalidate>
+
+          <!-- Personal Information -->
+          <div class="section-divider">
+            <span>Personal Information</span>
+          </div>
+
+          <div class="form-row two-col">
+            <div class="field-group" id="fg-Gender">
+              <label>Gender</label>
+              <div class="select-wrapper">
+                <select id="Gender" name="Gender" required>
+                  <option value="" disabled selected>Select gender</option>
+                  <option value="1">Male</option>
+                  <option value="0">Female</option>
+                </select>
+                <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field-group" id="fg-Married">
+              <label>Marital Status</label>
+              <div class="select-wrapper">
+                <select id="Married" name="Married" required>
+                  <option value="" disabled selected>Select status</option>
+                  <option value="1">Married</option>
+                  <option value="0">Single</option>
+                </select>
+                <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <span class="field-error"></span>
+            </div>
+          </div>
+
+          <div class="form-row two-col">
+            <div class="field-group" id="fg-Dependents">
+              <label>Dependents</label>
+              <div class="select-wrapper">
+                <select id="Dependents" name="Dependents" required>
+                  <option value="" disabled selected>Select count</option>
+                  <option value="0">0 — None</option>
+                  <option value="1">1 — One</option>
+                  <option value="2">2 — Two</option>
+                  <option value="3">3+ — Three or more</option>
+                </select>
+                <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field-group" id="fg-Education">
+              <label>Education</label>
+              <div class="select-wrapper">
+                <select id="Education" name="Education" required>
+                  <option value="" disabled selected>Select level</option>
+                  <option value="1">Graduate</option>
+                  <option value="0">Not Graduate</option>
+                </select>
+                <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <span class="field-error"></span>
+            </div>
+          </div>
+
+          <div class="form-row two-col">
+            <div class="field-group" id="fg-Self_Employed">
+              <label>Self Employed</label>
+              <div class="select-wrapper">
+                <select id="Self_Employed" name="Self_Employed" required>
+                  <option value="" disabled selected>Select option</option>
+                  <option value="0">No — Salaried</option>
+                  <option value="1">Yes — Self Employed</option>
+                </select>
+                <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field-group" id="fg-Property_Area">
+              <label>Property Area</label>
+              <div class="select-wrapper">
+                <select id="Property_Area" name="Property_Area" required>
+                  <option value="" disabled selected>Select area</option>
+                  <option value="0">Rural</option>
+                  <option value="1">Semi-Urban</option>
+                  <option value="2">Urban</option>
+                </select>
+                <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <span class="field-error"></span>
+            </div>
+          </div>
+
+          <!-- Financial Information -->
+          <div class="section-divider">
+            <span>Financial Information</span>
+          </div>
+
+          <div class="form-row two-col">
+            <div class="field-group" id="fg-ApplicantIncome">
+              <label>Applicant Income <span class="hint">(₹ / month)</span></label>
+              <div class="input-wrapper">
+                <span class="input-prefix">₹</span>
+                <input type="number" id="ApplicantIncome" name="ApplicantIncome"
+                       placeholder="e.g. 55000" min="1000" max="500000" required />
+              </div>
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field-group" id="fg-CoapplicantIncome">
+              <label>Co-applicant Income <span class="hint">(₹ / month)</span></label>
+              <div class="input-wrapper">
+                <span class="input-prefix">₹</span>
+                <input type="number" id="CoapplicantIncome" name="CoapplicantIncome"
+                       placeholder="e.g. 0" min="0" max="500000" value="0" />
+              </div>
+              <span class="field-error"></span>
+            </div>
+          </div>
+
+          <div class="form-row two-col">
+            <div class="field-group" id="fg-LoanAmount">
+              <label>Loan Amount <span class="hint">(₹ thousands)</span></label>
+              <div class="input-wrapper">
+                <span class="input-prefix">₹K</span>
+                <input type="number" id="LoanAmount" name="LoanAmount"
+                       placeholder="e.g. 150" min="10" max="700" required />
+              </div>
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field-group" id="fg-Loan_Amount_Term">
+              <label>Loan Term <span class="hint">(months)</span></label>
+              <div class="select-wrapper">
+                <select id="Loan_Amount_Term" name="Loan_Amount_Term" required>
+                  <option value="" disabled selected>Select term</option>
+                  <option value="12">12 months (1 year)</option>
+                  <option value="36">36 months (3 years)</option>
+                  <option value="60">60 months (5 years)</option>
+                  <option value="84">84 months (7 years)</option>
+                  <option value="120">120 months (10 years)</option>
+                  <option value="180">180 months (15 years)</option>
+                  <option value="240">240 months (20 years)</option>
+                  <option value="300">300 months (25 years)</option>
+                  <option value="360">360 months (30 years)</option>
+                </select>
+                <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <span class="field-error"></span>
+            </div>
+          </div>
+
+          <!-- Credit Information -->
+          <div class="section-divider">
+            <span>Credit Information</span>
+          </div>
+
+          <div class="form-row">
+            <div class="field-group" id="fg-Credit_History">
+              <label>Credit History</label>
+              <div class="credit-toggle-group">
+                <label class="credit-option" id="credit-bad">
+                  <input type="radio" name="Credit_History" value="0" id="ch-bad" />
+                  <div class="credit-card bad">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                    <span>Poor / No History</span>
+                    <small>Score &lt; 600 or no record</small>
+                  </div>
+                </label>
+                <label class="credit-option" id="credit-good">
+                  <input type="radio" name="Credit_History" value="1" id="ch-good" />
+                  <div class="credit-card good">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>
+                    <span>Good Credit History</span>
+                    <small>Score ≥ 700 or meets criteria</small>
+                  </div>
+                </label>
+              </div>
+              <span class="field-error" id="credit-error"></span>
+            </div>
+          </div>
+
+          <!-- Live EMI Preview -->
+          <div class="emi-preview" id="emiPreview" style="display:none">
+            <div class="emi-grid">
+              <div class="emi-item">
+                <span class="emi-label">Monthly EMI</span>
+                <span class="emi-value" id="previewEMI">—</span>
+              </div>
+              <div class="emi-item">
+                <span class="emi-label">Total Income</span>
+                <span class="emi-value" id="previewIncome">—</span>
+              </div>
+              <div class="emi-item">
+                <span class="emi-label">Balance Income</span>
+                <span class="emi-value" id="previewBalance">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Submit ── -->
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <span class="btn-text">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              Analyse Eligibility
+            </span>
+            <span class="btn-loader" style="display:none">
+              <span class="spinner"></span> Analysing…
+            </span>
+          </button>
+
+        </form>
+      </div>
+
+      <!-- ── RESULT PANEL ── -->
+      <div class="result-panel">
+
+        <!-- Initial state -->
+        <div class="result-idle glass-card" id="resultIdle">
+          <div class="idle-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.35-4.35"/>
+            </svg>
+          </div>
+          <h3>Awaiting Input</h3>
+          <p>Fill in the applicant details and click <strong>Analyse Eligibility</strong> to get an instant AI-powered prediction.</p>
+          <div class="feature-chips">
+            <span class="chip">✓ XGBoost ML Model</span>
+            <span class="chip">✓ Instant Results</span>
+            <span class="chip">✓ Risk Analysis</span>
+            <span class="chip">✓ 6,000 Sample Training</span>
+          </div>
+        </div>
+
+        <!-- Result card -->
+        <div class="result-card glass-card" id="resultCard" style="display:none">
+
+          <!-- Verdict header -->
+          <div class="verdict-header" id="verdictHeader">
+            <div class="verdict-icon" id="verdictIcon"></div>
+            <div class="verdict-text">
+              <div class="verdict-label" id="verdictLabel">—</div>
+              <div class="verdict-sub" id="verdictSub">—</div>
+            </div>
+          </div>
+
+          <!-- Confidence Ring -->
+          <div class="confidence-section">
+            <div class="ring-container">
+              <svg class="ring-svg" viewBox="0 0 120 120">
+                <circle class="ring-bg" cx="60" cy="60" r="50" />
+                <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="50"
+                        stroke-dasharray="314" stroke-dashoffset="314" />
+              </svg>
+              <div class="ring-center">
+                <span class="ring-pct" id="ringPct">0%</span>
+                <span class="ring-tag">Confidence</span>
+              </div>
+            </div>
+            <div class="conf-details">
+              <div class="conf-item">
+                <span class="conf-label">Approval Prob.</span>
+                <div class="conf-bar-wrap">
+                  <div class="conf-bar approve-bar" id="approveBar"></div>
+                </div>
+                <span class="conf-val" id="approveVal">—</span>
+              </div>
+              <div class="conf-item">
+                <span class="conf-label">Rejection Prob.</span>
+                <div class="conf-bar-wrap">
+                  <div class="conf-bar reject-bar" id="rejectBar"></div>
+                </div>
+                <span class="conf-val" id="rejectVal">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Computed metrics -->
+          <div class="metrics-row" id="metricsRow"></div>
+
+          <!-- Factors -->
+          <div class="factors-section" id="factorsSection"></div>
+
+        </div>
+
+        <!-- Feature importance panel -->
+        <div class="importance-card glass-card" id="importanceCard" style="display:none">
+          <div class="panel-header">
+            <div class="panel-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              Feature Importance
+            </div>
+            <span class="hint">Model's decision weights</span>
+          </div>
+          <div class="importance-bars" id="importanceBars"></div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>LoanSense AI &nbsp;·&nbsp; Powered by XGBoost &amp; Flask &nbsp;·&nbsp; For educational purposes only</p>
+  </footer>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
